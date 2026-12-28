@@ -1,258 +1,167 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0f172a" id="meta-theme" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Reto 365 Días</title>
+  <title>Reto Ahorro 365 Días</title>
+  <script src="https://tailwindcss.com"></script>
+  <script src="https://jsdelivr.net"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-hover: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --accent-dark: #059669;
-      --danger: #ef4444;
-      --border: #334155;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      padding-bottom: 40px;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
-    }
-
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: 1.15rem;
-      margin: 0;
-      font-weight: 700;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .stat-box {
-      background: var(--card);
-      padding: 8px 10px;
-      border-radius: 10px;
-      text-align: center;
-      border: 1px solid var(--border);
-    }
-
-    .stat-label {
-      font-size: 0.7rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .stat-value {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-top: 2px;
-      color: var(--accent);
-    }
-
-    .stat-value.neutral {
-      color: var(--text);
-    }
-
-    .progress-bar-bg {
-      width: 100%;
-      height: 8px;
-      background: var(--card);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent-dark), var(--accent));
-      transition: width 0.25s ease;
-    }
-
-    .controls {
-      display: flex;
-      gap: 8px;
-      padding: 12px 16px 4px;
-      flex-wrap: wrap;
-    }
-
-    .controls input {
-      flex: 1;
-      min-width: 140px;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.9rem;
-    }
-
-    .btn {
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn.active {
-      background: var(--accent-dark);
-      border-color: var(--accent);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
-      gap: 8px;
-      padding: 12px 16px;
-    }
-
-    .cell {
-      aspect-ratio: 1 / 1;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.1s ease, background 0.15s ease;
-    }
-
-    .cell:active {
-      transform: scale(0.92);
-    }
-
-    .cell.checked {
-      background: var(--accent-dark);
-      border-color: var(--accent);
-      color: #ffffff;
-      text-decoration: line-through;
-      opacity: 0.88;
-    }
-
-    .cell.hidden {
-      display: none;
-    }
-
-    .footer-tools {
-      padding: 16px;
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-      border-top: 1px solid var(--border);
-      margin-top: 12px;
-    }
-
-    .btn-danger {
-      color: #fca5a5;
-      border-color: #7f1d1d;
-    }
+    * { -webkit-tap-highlight-color: transparent; }
+    .cell-pop { transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease; }
+    .cell-pop:active { transform: scale(0.90); }
   </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen pb-14 transition-colors duration-200">
 
-  <header>
-    <div class="container">
-      <div class="top-row">
-        <h1>💰 Reto Ahorro 365 Días</h1>
-        <span id="pct-text" style="font-size: 0.85rem; color: var(--muted);">0%</span>
+  <!-- Encabezado fijo -->
+  <header class="sticky top-0 z-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 py-3.5">
+      
+      <!-- Fila superior: Nombre editable y selector de tema -->
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-xl">💰</span>
+          <input 
+            type="text" 
+            id="board-title" 
+            value="Reto Ahorro 365" 
+            aria-label="Nombre del tablero"
+            class="font-bold text-lg bg-transparent border-b border-transparent hover:border-slate-300 dark:hover:border-slate-700 focus:border-emerald-500 focus:outline-none truncate w-full"
+          />
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Selector de escala -->
+          <select 
+            id="scale-select" 
+            aria-label="Seleccionar escala de ahorro"
+            class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          >
+            <option value="1">1× ($1 - $365)</option>
+            <option value="0.5">0.5× ($0.50 - $182.5)</option>
+            <option value="0.1">0.1× ($0.10 - $36.5)</option>
+            <option value="2">2× ($2 - $730)</option>
+          </select>
+
+          <!-- Botón Tema Claro / Oscuro -->
+          <button 
+            id="theme-toggle" 
+            aria-label="Cambiar tema"
+            class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+          >
+            <span id="theme-icon">☀️</span>
+          </button>
+        </div>
       </div>
-      <div class="stats">
-        <div class="stat-box">
-          <div class="stat-label">Ahorrado</div>
-          <div class="stat-value" id="saved-total">$0</div>
+
+      <!-- Tarjetas de métricas -->
+      <div class="grid grid-cols-3 gap-2 mb-3">
+        <div class="bg-slate-100/80 dark:bg-slate-800/80 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 text-center">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Ahorrado</div>
+          <div class="text-sm sm:text-base font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5" id="saved-total">$0</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Falta</div>
-          <div class="stat-value neutral" id="remaining-total">$66,795</div>
+        <div class="bg-slate-100/80 dark:bg-slate-800/80 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 text-center">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Falta</div>
+          <div class="text-sm sm:text-base font-bold mt-0.5" id="remaining-total">$66,795</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Días listos</div>
-          <div class="stat-value neutral" id="days-count">0 / 365</div>
+        <div class="bg-slate-100/80 dark:bg-slate-800/80 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 text-center">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Progreso</div>
+          <div class="text-sm sm:text-base font-bold mt-0.5" id="days-count">0 / 365</div>
         </div>
       </div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="progress-fill"></div>
+
+      <!-- Barra de progreso -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progress-fill" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span id="pct-text" class="text-xs font-bold text-slate-500 dark:text-slate-400 w-11 text-right">0.0%</span>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <div class="controls">
-      <input type="number" id="search-input" placeholder="Buscar monto (ej. 150)..." min="1" max="365" />
-      <button class="btn" id="filter-pending">Pendientes</button>
-      <button class="btn" id="random-btn">🎲 Al azar</button>
+  <!-- Contenido principal -->
+  <main class="max-w-2xl mx-auto px-4 pt-4">
+    
+    <!-- Barra de búsqueda y filtros -->
+    <div class="flex flex-wrap gap-2 mb-4">
+      <div class="relative flex-1 min-w-[150px]">
+        <input 
+          type="number" 
+          id="search-input" 
+          placeholder="Buscar monto..." 
+          step="any"
+          class="w-full pl-3 pr-3 py-2 text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
+        />
+      </div>
+      
+      <button 
+        id="filter-pending" 
+        class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 shadow-sm transition"
+      >
+        Pendientes
+      </button>
+
+      <button 
+        id="random-btn" 
+        class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition flex items-center gap-1"
+      >
+        <span>🎲</span> Al azar
+      </button>
     </div>
 
-    <div class="grid" id="grid"></div>
+    <!-- Cuadrícula de los 365 días -->
+    <div id="grid" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2"></div>
 
-    <div class="footer-tools">
-      <button class="btn" id="export-btn">📤 Copiar respaldo</button>
-      <button class="btn" id="import-btn">📥 Restaurar respaldo</button>
-      <button class="btn btn-danger" id="reset-btn">🗑️ Reiniciar todo</button>
+    <!-- Herramientas inferiores -->
+    <div class="mt-8 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap justify-center gap-2.5">
+      <button id="export-btn" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-sm transition">
+        📤 Copiar respaldo
+      </button>
+      <button id="import-btn" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-sm transition">
+        📥 Restaurar respaldo
+      </button>
+      <button id="reset-btn" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/50 transition">
+        🗑️ Reiniciar
+      </button>
     </div>
   </main>
 
   <script>
     const STORAGE_KEY = 'reto_ahorro_365_v1';
+    const SETTINGS_KEY = 'reto_ahorro_365_settings_v1';
     const TOTAL_DAYS = 365;
-    const GOAL_AMOUNT = (TOTAL_DAYS * (TOTAL_DAYS + 1)) / 2;
+    const BASE_GOAL = (TOTAL_DAYS * (TOTAL_DAYS + 1)) / 2;
 
     let checkedDays = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    let settings = Object.assign({
+      theme: 'dark',
+      scale: 1,
+      title: 'Reto Ahorro 365'
+    }, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'));
+
     let onlyPending = false;
 
+    const htmlEl = document.documentElement;
+    const metaTheme = document.getElementById('meta-theme');
+    const themeIcon = document.getElementById('theme-icon');
+    const scaleSelect = document.getElementById('scale-select');
+    const boardTitleInput = document.getElementById('board-title');
     const gridEl = document.getElementById('grid');
     const savedTotalEl = document.getElementById('saved-total');
     const remainingTotalEl = document.getElementById('remaining-total');
@@ -262,25 +171,70 @@
     const searchInput = document.getElementById('search-input');
     const filterBtn = document.getElementById('filter-pending');
 
-    function formatMXN(num) {
-      return '$' + num.toLocaleString('es-MX');
+    function saveSettings() {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     }
 
-    function saveState() {
+    function saveProgress() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify([...checkedDays]));
     }
 
+    function applyTheme() {
+      if (settings.theme === 'dark') {
+        htmlEl.classList.add('dark');
+        themeIcon.textContent = '☀️';
+        metaTheme.setAttribute('content', '#0f172a');
+      } else {
+        htmlEl.classList.remove('dark');
+        themeIcon.textContent = '🌙';
+        metaTheme.setAttribute('content', '#f8fafc');
+      }
+    }
+
+    function formatAmount(val) {
+      const hasDecimals = val % 1 !== 0;
+      return '$' + val.toLocaleString('es-MX', {
+        minimumFractionDigits: hasDecimals ? 1 : 0,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatCellText(day) {
+      const val = day * settings.scale;
+      return Number.isInteger(val) ? val : val.toFixed(1);
+    }
+
+    function celebrate(isFinal = false) {
+      if (typeof confetti !== 'function') return;
+      confetti({
+        particleCount: isFinal ? 120 : 28,
+        spread: isFinal ? 90 : 55,
+        origin: { y: 0.75 },
+        colors: ['#10b981', '#34d399', '#fbbf24', '#38bdf8']
+      });
+    }
+
     function updateStats() {
-      let saved = 0;
-      checkedDays.forEach(d => saved += d);
-      const remaining = GOAL_AMOUNT - saved;
+      let baseSaved = 0;
+      checkedDays.forEach(d => baseSaved += d);
+      const saved = baseSaved * settings.scale;
+      const goal = BASE_GOAL * settings.scale;
+      const remaining = goal - saved;
       const pct = ((checkedDays.size / TOTAL_DAYS) * 100).toFixed(1);
 
-      savedTotalEl.textContent = formatMXN(saved);
-      remainingTotalEl.textContent = formatMXN(remaining);
+      savedTotalEl.textContent = formatAmount(saved);
+      remainingTotalEl.textContent = formatAmount(remaining);
       daysCountEl.textContent = `${checkedDays.size} / ${TOTAL_DAYS}`;
       pctTextEl.textContent = `${pct}%`;
       progressFillEl.style.width = `${pct}%`;
+    }
+
+    function getCellClasses(isChecked) {
+      const base = 'cell-pop aspect-square rounded-xl flex items-center justify-center font-bold text-xs sm:text-sm cursor-pointer select-none border shadow-sm ';
+      if (isChecked) {
+        return base + 'bg-emerald-600 border-emerald-500 text-white line-through opacity-90';
+      }
+      return base + 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-emerald-400 dark:hover:border-emerald-600';
     }
 
     function applyFilters() {
@@ -289,8 +243,9 @@
       for (let i = 0; i < cells.length; i++) {
         const cell = cells[i];
         const day = Number(cell.dataset.day);
+        const displayVal = String(formatCellText(day));
         const isChecked = checkedDays.has(day);
-        const matchesSearch = query === '' || String(day).includes(query);
+        const matchesSearch = query === '' || displayVal.includes(query) || String(day) === query;
         const matchesPending = !onlyPending || !isChecked;
 
         cell.classList.toggle('hidden', !(matchesSearch && matchesPending));
@@ -298,22 +253,25 @@
     }
 
     function renderGrid() {
+      gridEl.innerHTML = '';
       const fragment = document.createDocumentFragment();
       for (let i = 1; i <= TOTAL_DAYS; i++) {
+        const isChecked = checkedDays.has(i);
         const cell = document.createElement('div');
-        cell.className = 'cell' + (checkedDays.has(i) ? ' checked' : '');
-        cell.textContent = i;
+        cell.className = getCellClasses(isChecked);
+        cell.textContent = formatCellText(i);
         cell.dataset.day = i;
 
         cell.addEventListener('click', () => {
           if (checkedDays.has(i)) {
             checkedDays.delete(i);
-            cell.classList.remove('checked');
+            cell.className = getCellClasses(false);
           } else {
             checkedDays.add(i);
-            cell.classList.add('checked');
+            cell.className = getCellClasses(true);
+            celebrate(checkedDays.size === TOTAL_DAYS);
           }
-          saveState();
+          saveProgress();
           updateStats();
           if (onlyPending) applyFilters();
         });
@@ -322,13 +280,42 @@
       }
       gridEl.appendChild(fragment);
       updateStats();
+      applyFilters();
     }
+
+    // Inicializar valores guardados
+    scaleSelect.value = String(settings.scale);
+    boardTitleInput.value = settings.title;
+    applyTheme();
+
+    // Eventos de controles
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
+      saveSettings();
+      applyTheme();
+    });
+
+    scaleSelect.addEventListener('change', (e) => {
+      settings.scale = parseFloat(e.target.value);
+      saveSettings();
+      renderGrid();
+    });
+
+    boardTitleInput.addEventListener('input', (e) => {
+      settings.title = e.target.value || 'Reto Ahorro 365';
+      document.title = settings.title;
+      saveSettings();
+    });
 
     searchInput.addEventListener('input', applyFilters);
 
     filterBtn.addEventListener('click', () => {
       onlyPending = !onlyPending;
-      filterBtn.classList.toggle('active', onlyPending);
+      if (onlyPending) {
+        filterBtn.className = 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-emerald-600 border border-emerald-500 text-white shadow-sm transition';
+      } else {
+        filterBtn.className = 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 shadow-sm transition';
+      }
       applyFilters();
     });
 
@@ -342,27 +329,52 @@
         return;
       }
       const pick = pending[Math.floor(Math.random() * pending.length)];
-      if (confirm(`Monto sugerido al azar: $${pick} MXN.\n¿Quieres marcar el día ${pick} ahora?`)) {
+      const amountText = formatAmount(pick * settings.scale);
+      if (confirm(`Monto sugerido al azar: ${amountText} MXN (casilla #${pick}).\n¿Marcar como ahorrado ahora?`)) {
         checkedDays.add(pick);
-        const cell = gridEl.querySelector(`[data-day="${pick}"]`);
-        if (cell) cell.classList.add('checked');
-        saveState();
-        updateStats();
-        applyFilters();
+        saveProgress();
+        renderGrid();
+        celebrate(checkedDays.size === TOTAL_DAYS);
       }
     });
 
     document.getElementById('export-btn').addEventListener('click', () => {
       const data = JSON.stringify([...checkedDays].sort((a, b) => a - b));
       navigator.clipboard.writeText(data).then(() => {
-        alert('Respaldo copiado al portapapeles. Pégalo en tus notas o WhatsApp para guardarlo.');
+        alert('Respaldo copiado al portapapeles. Pégalo en tus notas o WhatsApp.');
       }).catch(() => {
         prompt('Copia este código de respaldo:', data);
       });
     });
 
     document.getElementById('import-btn').addEventListener('click', () => {
-      const raw = prompt('Pega aquí tu código de respaldo (ej. [1,5,20,100]):');
+      const raw = prompt('Pega aquí tu código de respaldo:');
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) throw new Error();
+        checkedDays = new Set(parsed.filter(n => Number.isInteger(n) && n >= 1 && n <= TOTAL_DAYS));
+        saveProgress();
+        renderGrid();
+        alert('¡Progreso restaurado con éxito!');
+      } catch {
+        alert('El código de respaldo no es válido.');
+      }
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      if (confirm('¿Seguro que quieres borrar todo tu avance y empezar desde cero?')) {
+        checkedDays.clear();
+        saveProgress();
+        renderGrid();
+      }
+    });
+
+    renderGrid();
+  </script>
+</body>
+</html>
+onst raw = prompt('Pega aquí tu código de respaldo (ej. [1,5,20,100]):');
       if (!raw) return;
       try {
         const parsed = JSON.parse(raw);
