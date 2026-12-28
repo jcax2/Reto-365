@@ -138,11 +138,34 @@
       <button id="import-btn" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-sm transition">
         📥 Restaurar respaldo
       </button>
+      <button id="help-btn" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-sm transition">
+        ❓ Cómo se usa
+      </button>
       <button id="reset-btn" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/50 transition">
         🗑️ Reiniciar
       </button>
     </div>
-  </main>
+  
+  <!-- Popup de instrucciones -->
+  <div id="help-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm px-4">
+    <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6">
+      <div class="text-3xl mb-2">💰</div>
+      <h2 class="text-lg font-bold mb-3">Cómo se usa el Reto 365</h2>
+      <ul class="text-sm space-y-2 text-slate-600 dark:text-slate-300 list-disc pl-5">
+        <li>Cada día ahorra el monto de una casilla y tócala para marcarla.</li>
+        <li>No importa el orden: empieza por los montos que puedas.</li>
+        <li>Usa <b>🎲 Al azar</b> si no sabes cuál elegir hoy.</li>
+        <li>Con el selector de arriba cambias la escala (1×, 0.5×, 2×…).</li>
+        <li>Tu avance se guarda solo en este teléfono. Con <b>Copiar respaldo</b> lo pasas a otro equipo.</li>
+      </ul>
+      <label class="flex items-center gap-2 mt-5 text-sm text-slate-600 dark:text-slate-300 select-none">
+        <input type="checkbox" id="help-dont-show" class="w-4 h-4 accent-emerald-500" />
+        No mostrar de nuevo
+      </label>
+      <button id="help-close" class="mt-4 w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition">¡Entendido!</button>
+    </div>
+  </div>
+</main>
 
   <script>
     const STORAGE_KEY = 'reto_ahorro_365_v1';
@@ -371,6 +394,22 @@
         renderGrid();
       }
     });
+
+    // Popup de instrucciones (una sola vez)
+    const HELP_KEY = 'reto_ahorro_365_help_v1';
+    const helpModal = document.getElementById('help-modal');
+    const openHelp = () => { helpModal.classList.remove('hidden'); helpModal.classList.add('flex'); };
+    const closeHelp = () => {
+      if (document.getElementById('help-dont-show').checked) localStorage.setItem(HELP_KEY, '1');
+      helpModal.classList.add('hidden'); helpModal.classList.remove('flex');
+    };
+    document.getElementById('help-close').addEventListener('click', closeHelp);
+    document.getElementById('help-btn').addEventListener('click', () => {
+      document.getElementById('help-dont-show').checked = localStorage.getItem(HELP_KEY) === '1';
+      openHelp();
+    });
+    helpModal.addEventListener('click', e => { if (e.target === helpModal) closeHelp(); });
+    if (localStorage.getItem(HELP_KEY) !== '1') openHelp();
 
     renderGrid();
   </script>
