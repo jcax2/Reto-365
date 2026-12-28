@@ -374,33 +374,3 @@
   </script>
 </body>
 </html>
-onst raw = prompt('Pega aquí tu código de respaldo (ej. [1,5,20,100]):');
-      if (!raw) return;
-      try {
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) throw new Error();
-        checkedDays = new Set(parsed.filter(n => Number.isInteger(n) && n >= 1 && n <= TOTAL_DAYS));
-        saveState();
-        gridEl.innerHTML = '';
-        renderGrid();
-        applyFilters();
-        alert('¡Progreso restaurado con éxito!');
-      } catch {
-        alert('El código de respaldo no es válido.');
-      }
-    });
-
-    document.getElementById('reset-btn').addEventListener('click', () => {
-      if (confirm('¿Seguro que quieres borrar todo tu avance y empezar desde cero?')) {
-        checkedDays.clear();
-        saveState();
-        gridEl.innerHTML = '';
-        renderGrid();
-        applyFilters();
-      }
-    });
-
-    renderGrid();
-  </script>
-</body>
-</html>
